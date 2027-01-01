@@ -66,7 +66,7 @@ ORD.Save = (function () {
         exp: 0,
         expToNext: 80,
         attrPoints: 0,
-        bonusStats: { maxHp: 0, atk: 0, def: 0, critChance: 0, speed: 0, luck: 0 },
+        bonusStats: { maxHp: 0, maxMp: 0, atk: 0, def: 0, critChance: 0, speed: 0, luck: 0 },
         hp: cls.baseStats.maxHp,
         mp: cls.baseStats.maxMp,
         gold: 60,
@@ -121,7 +121,7 @@ ORD.Save = (function () {
     raw.stats = { ...defaultStats(), ...(raw.stats || {}) };
     raw.codex = { ...defaultCodex(), ...(raw.codex || {}) };
     raw.achievements = Array.isArray(raw.achievements) ? raw.achievements : [];
-    raw.player.bonusStats = { maxHp: 0, atk: 0, def: 0, critChance: 0, speed: 0, luck: 0, ...(raw.player.bonusStats || {}) };
+    raw.player.bonusStats = { maxHp: 0, maxMp: 0, atk: 0, def: 0, critChance: 0, speed: 0, luck: 0, ...(raw.player.bonusStats || {}) };
     raw.player.permanentUpgrades = { perm_hp: 0, perm_atk: 0, perm_def: 0, perm_luck: 0, perm_gold: 0, perm_bag: 0, ...(raw.player.permanentUpgrades || {}) };
     raw.player.equipped = { weapon: null, offhand: null, helmet: null, armor: null, ring: null, amulet: null, artifact: null, ...(raw.player.equipped || {}) };
     raw.player.inventory = Array.isArray(raw.player.inventory) ? raw.player.inventory : [];

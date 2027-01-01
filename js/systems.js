@@ -104,7 +104,7 @@ ORD.Systems = (function () {
 
     const s = {
       maxHp: cls.baseStats.maxHp + lv * 14 + (p.bonusStats.maxHp || 0) * 12 + (pu.perm_hp || 0) * 15,
-      maxMp: cls.baseStats.maxMp + lv * 6,
+      maxMp: cls.baseStats.maxMp + lv * 6 + (p.bonusStats.maxMp || 0) * 10,
       atk: cls.baseStats.atk + lv * 2.5 + (p.bonusStats.atk || 0) * 2 + (pu.perm_atk || 0) * 3,
       def: cls.baseStats.def + lv * 1.4 + (p.bonusStats.def || 0) * 2 + (pu.perm_def || 0) * 2,
       critChance: cls.baseStats.critChance + (p.bonusStats.critChance || 0) * 2,

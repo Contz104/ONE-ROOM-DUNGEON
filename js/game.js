@@ -888,6 +888,7 @@ ORD.Game = (function () {
     p.bonusStats[attr] = (p.bonusStats[attr] || 0) + 1;
     const s = ORD.Systems.computePlayerStats(ORD.State);
     if (attr === 'maxHp') p.hp = Math.min(s.maxHp, p.hp + 12);
+    if (attr === 'maxMp') p.mp = Math.min(s.maxMp, p.mp + 10);
     ORD.Audio.play('click');
     save();
     ORD.UI.updateTopbar();

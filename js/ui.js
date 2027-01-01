@@ -802,6 +802,7 @@ ORD.UI = (function () {
     const p = ORD.State.player;
     const attrs = [
       { id: 'maxHp', label: 'Vitality (+12 Max HP)' },
+      { id: 'maxMp', label: 'Arcana (+10 Max MP)' },
       { id: 'atk', label: 'Strength (+2 ATK)' },
       { id: 'def', label: 'Endurance (+2 DEF)' },
       { id: 'critChance', label: 'Precision (+2% Crit)' },
