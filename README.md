@@ -4,6 +4,10 @@
 
 > **One Room. Infinite Possibilities. Every Run Is Different.**
 
+## ▶ Play Now
+
+**[Play ONE ROOM DUNGEON in your browser](https://contz104.github.io/ONE-ROOM-DUNGEON/)**
+
 ## Features
 
 - **Exactly One Room Per Run**: Every descent generates a single procedurally crafted chamber with randomized room types, rarities (`Common` → `Mythic`), atmospheres, blessings, curses, and weighted encounters.
