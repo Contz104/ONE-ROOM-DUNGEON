@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="ONE ROOM DUNGEON — A dark fantasy pixel-art roguelike where every run contains exactly one room." />
+  <meta name="theme-color" content="#0B0B0B" />
+  <title>ONE ROOM DUNGEON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Persistent Top Utility Bar (shown in Hub / Dungeon) -->
+    <header id="topbar" class="topbar hidden">
+      <div class="topbar-left">
+        <span class="brand-mark">◈</span>
+        <span id="topbar-title" class="topbar-title">THE LAST CAMPFIRE</span>
+      </div>
+      <div class="topbar-stats">
+        <div class="hud-pill" title="Player Level">
+          <span class="pill-label">LV</span>
+          <span id="top-level" class="pill-val">1</span>
+        </div>
+        <div class="hud-pill gold-pill" title="Gold">
+          <span class="pill-icon">◆</span>
+          <span id="top-gold" class="pill-val">0</span>
+        </div>
+        <div class="hud-pill hp-pill" title="Health">
+          <span class="pill-icon">♥</span>
+          <span id="top-hp" class="pill-val">100/100</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-mute-quick" class="icon-btn" title="Toggle Mute (M)" aria-label="Toggle Mute">♪</button>
+        <button id="btn-save-quick" class="icon-btn" title="Save Game" aria-label="Save Game">💾</button>
+        <button id="btn-settings-quick" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+        <button id="btn-menu-quick" class="icon-btn" title="Main Menu" aria-label="Main Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Screen Container -->
+    <main id="screen-container" class="screen-container">
+      <!-- Populated dynamically by ui.js -->
+    </main>
+
+    <!-- Global Modal Root -->
+    <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+    <!-- Floating Toast Notifications -->
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+    <!-- Subtle CRT/Dark Fantasy Vignette Overlay -->
+    <div class="vignette-overlay" aria-hidden="true"></div>
+  </div>
+
+  <!-- Scripts (Classic order for zero-bundler file:// & GitHub Pages compatibility) -->
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/systems.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
