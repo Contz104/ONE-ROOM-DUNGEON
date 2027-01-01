@@ -284,29 +284,35 @@ ORD.Game = (function () {
 
   function handlePlayerDefeated() {
     const st = ORD.State;
+    const p = st.player;
     st.stats.failedRuns += 1;
     ORD.Audio.play('defeat');
-    const loss = Math.min(st.player.gold, Math.round(st.player.gold * 0.2));
-    st.player.gold -= loss;
-    const stats = ORD.Systems.computePlayerStats(st);
-    st.player.hp = Math.round(stats.maxHp * 0.6);
-    st.player.mp = stats.maxMp;
+
+    // Lose 2% Gold
+    const loss = Math.min(p.gold, Math.round(p.gold * 0.02));
+    p.gold -= loss;
+
+    // Drop 1 Level (minimum Level 1)
+    let lostLevel = false;
+    if (p.level > 1) {
+      p.level -= 1;
+      p.exp = 0;
+      p.expToNext = Math.max(80, Math.round(p.expToNext / 1.38));
+      lostLevel = true;
+    }
+
     const roomName = st.run ? st.run.room.name : 'the dungeon';
     st.run = null;
+
+    const stats = ORD.Systems.computePlayerStats(st);
+    p.hp = Math.max(1, Math.round(stats.maxHp * 0.6));
+    p.mp = stats.maxMp;
+
     save();
-    const goHub = () => {
-      if (ORD.Screen !== 'hub') ORD.UI.renderHub();
-    };
+    ORD.UI.closeModal();
     ORD.UI.renderHub();
-    ORD.UI.openModal(
-      'FALLEN IN THE ROOM',
-      `<p style="font-size:20px;color:#F59A9A;margin-bottom:10px;">You fell inside ${roomName}.</p>
-       <p>The Last Campfire pulls your spirit back from the dark. You lose <strong>${loss} Gold</strong>, but keep your equipment, levels, and Codex discoveries.</p>`,
-      `<button class="pixel-btn primary" id="defeat-ok">Wake at Campfire</button>`,
-      'narrow',
-      goHub
-    );
-    document.getElementById('defeat-ok').onclick = () => { ORD.UI.closeModal(); };
+    const lvText = lostLevel ? '-1 Lv, ' : '';
+    ORD.UI.toast(`Fallen in ${roomName}! Back at Campfire (${lvText}-${loss}g).`, 'bad');
   }
 
   function enemyTurn() {
