@@ -294,14 +294,19 @@ ORD.Game = (function () {
     const roomName = st.run ? st.run.room.name : 'the dungeon';
     st.run = null;
     save();
+    const goHub = () => {
+      if (ORD.Screen !== 'hub') ORD.UI.renderHub();
+    };
+    ORD.UI.renderHub();
     ORD.UI.openModal(
       'FALLEN IN THE ROOM',
       `<p style="font-size:20px;color:#F59A9A;margin-bottom:10px;">You fell inside ${roomName}.</p>
        <p>The Last Campfire pulls your spirit back from the dark. You lose <strong>${loss} Gold</strong>, but keep your equipment, levels, and Codex discoveries.</p>`,
       `<button class="pixel-btn primary" id="defeat-ok">Wake at Campfire</button>`,
-      'narrow'
+      'narrow',
+      goHub
     );
-    document.getElementById('defeat-ok').onclick = () => { ORD.UI.closeModal(); ORD.UI.renderHub(); };
+    document.getElementById('defeat-ok').onclick = () => { ORD.UI.closeModal(); };
   }
 
   function enemyTurn() {

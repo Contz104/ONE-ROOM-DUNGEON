@@ -29,14 +29,20 @@ ORD.UI = (function () {
     }, 3100);
   }
 
+  let modalOnClose = null;
+
   function closeModal() {
     const mr = $('modal-root');
+    const cb = modalOnClose;
+    modalOnClose = null;
     mr.classList.add('hidden');
     mr.innerHTML = '';
+    if (typeof cb === 'function') cb();
   }
 
-  function openModal(title, bodyHtml, footerHtml = '', sizeClass = '') {
+  function openModal(title, bodyHtml, footerHtml = '', sizeClass = '', onClose = null) {
     const mr = $('modal-root');
+    modalOnClose = typeof onClose === 'function' ? onClose : null;
     mr.innerHTML = `
       <div class="modal-box ${sizeClass}">
         <div class="modal-header">
