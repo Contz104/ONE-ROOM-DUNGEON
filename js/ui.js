@@ -69,6 +69,23 @@ ORD.UI = (function () {
       .join(' · ');
   }
 
+  function formatDiffLine(newStats, curStats) {
+    const map = {
+      atk: 'ATK', def: 'DEF', maxHp: 'HP', maxMp: 'MP',
+      critChance: 'CRIT%', critDmg: 'CDMG%', speed: 'SPD', luck: 'LUCK',
+    };
+    const keys = [...new Set([...Object.keys(newStats || {}), ...Object.keys(curStats || {})])];
+    const parts = keys
+      .map(k => {
+        const d = (newStats[k] || 0) - (curStats[k] || 0);
+        if (!d) return null;
+        const cls = d > 0 ? 'diff-pos' : 'diff-neg';
+        return `<span class="${cls}">${d > 0 ? '+' : ''}${d} ${map[k] || k}</span>`;
+      })
+      .filter(Boolean);
+    return parts.length ? parts.join(' · ') : '<span style="color:var(--text-dim);">No stat change</span>';
+  }
+
   function mountPortrait(container, classId, size = 3) {
     if (!container) return;
     container.innerHTML = '';
@@ -593,6 +610,8 @@ ORD.UI = (function () {
       const isEq = it.kind === 'equipment';
       const rClass = isEq ? it.rarity : 'uncommon';
       const eqStats = isEq ? ORD.Systems.getItemEffectiveStats(it) : null;
+      const curItem = isEq ? p.equipped[it.slot] : null;
+      const curStats = curItem ? ORD.Systems.getItemEffectiveStats(curItem) : {};
       return `
         <div class="item-card border-${rClass}">
           <div class="item-card-head">
@@ -605,6 +624,7 @@ ORD.UI = (function () {
             </div>
           </div>
           ${isEq ? `<div class="item-stats">${formatStatsLine(eqStats)}</div>` : ''}
+          ${isEq ? `<div style="font-size:14px;border-top:1px dashed rgba(119,119,119,0.28);padding-top:3px;">vs Equipped: ${formatDiffLine(eqStats, curStats)}</div>` : ''}
           ${it.passive ? `<div class="item-passive">✦ ${esc(it.passive)}</div>` : ''}
           <div class="item-desc">${esc(it.desc)}</div>
           <div class="item-actions">
